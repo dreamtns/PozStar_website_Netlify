@@ -162,14 +162,14 @@
     </header>`;
 
     function isKoreanPage() {
-        return /(^|\/)Ko(\/|$)/.test(window.location.pathname);
+        return /(^|\/)Ko(\/|$)/i.test(window.location.pathname);
     }
 
     function getBasePath() {
         var pathname = window.location.pathname.replace(/\\/g, '/');
         var depth = 0;
 
-        if (/(^|\/)Ko(\/|$)/.test(pathname)) {
+        if (/(^|\/)Ko(\/|$)/i.test(pathname)) {
             depth += 1;
         }
         if (/(^|\/)newsletters(\/|$)/.test(pathname)) {
@@ -198,8 +198,10 @@
             element.setAttribute('src', localizeUrl(element.getAttribute('src'), basePath));
         });
         // Keep visitors on the corresponding page when switching languages.
-        var filename = window.location.pathname.split('/').pop();
-        if (filename === 'pozstar-pilot.html' || filename === 'case-studies.html') {
+        var filename = window.location.pathname.split('/').filter(Boolean).pop() || '';
+        filename = filename.replace(/\.html$/i, '');
+        if (filename === 'pozstar-pilot' || filename === 'case-studies') {
+            filename += '.html';
             container.querySelectorAll('a[href="/"], a[href="/Ko/"]').forEach(function (link) {
                 if (link.closest('.header__sub--menu, .offcanvas__sub_menu')) {
                     link.setAttribute('href', link.getAttribute('href') + filename);

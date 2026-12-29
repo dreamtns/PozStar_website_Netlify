@@ -6,7 +6,7 @@
         var pathname = window.location.pathname.replace(/\\/g, '/');
         var depth = 0;
 
-        if (/(^|\/)Ko(\/|$)/.test(pathname)) {
+        if (/(^|\/)Ko(\/|$)/i.test(pathname)) {
             depth += 1;
         }
         if (/(^|\/)newsletters(\/|$)/.test(pathname)) {
@@ -64,7 +64,7 @@
         var footerContainer = document.getElementById('footer-container');
         if (footerContainer) {
             footerContainer.innerHTML = footerContent;
-            if (/(^|\/)Ko(\/|$)/.test(window.location.pathname)) {
+            if (/(^|\/)Ko(\/|$)/i.test(window.location.pathname)) {
                 footerContainer.querySelector('.footer__widget--desc').textContent = 'PozStar는 측량, 건설, 3D 레벨기(머신 가이던스) 등 다양한 분야에 활용되는 고정밀 GNSS 솔루션을 개발하고 제공합니다. 첨단 기술과 높은 정밀도, 안정적인 성능, 사용하기 쉬운 솔루션을 바탕으로 전 세계 전문가들이 더욱 정확하고 효율적으로 작업할 수 있도록 지원합니다. 끊임없는 기술 혁신과 첨단 위치 측정 기술 개발을 통해 GNSS 기술의 발전을 이끌고 있으며, 글로벌 시장으로 사업 영역을 확대해 나가고 있습니다.';
                 footerContainer.querySelector('.footer__logo').setAttribute('href', 'Ko/index.html');
                 footerContainer.querySelector('.footer__widget--desc2').innerHTML = '경기도 성남시 분당구 성남대로772번길 5-1<br>우편번호 13569<br>전화: 031-713-8460<br>팩스: 031-713-8462';
