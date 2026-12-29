@@ -1,0 +1,33 @@
+/* Korean typography for the Pilot and installation pages. */
+html[lang="ko"] {
+  --site-font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+html[lang="ko"] body {
+  font-family: var(--site-font-family);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+html[lang="ko"] .pilot-hero__title,
+html[lang="ko"] .pilot-section__title {
+  line-height: 1.35;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+html[lang="ko"] .pilot-hero__copy,
+html[lang="ko"] .pilot-section__copy,
+html[lang="ko"] .pilot-diff-item p,
+html[lang="ko"] .pilot-side-item p {
+  line-height: 1.8;
+}
+
+html[lang="ko"] .footer__widget--desc {
+  max-width: 100%;
+  line-height: 1.8;
+}
+
+html[lang="ko"] .pilot-application-bridge li {
+  white-space: normal;
+}

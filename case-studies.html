@@ -6,6 +6,8 @@
     <title>Case Studies | PozStar Pilot</title>
     <meta name="description" content="Browse PozStar Pilot excavator installations by machine class, attachment, and fleet configuration.">
     <link rel="canonical" href="https://pozstar.com/case-studies.html">
+    <link rel="alternate" hreflang="en" href="https://pozstar.com/case-studies.html">
+    <link rel="alternate" hreflang="ko" href="https://pozstar.com/Ko/case-studies.html">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="shortcut icon" href="assets/img/poz.png">
     <link rel="stylesheet" href="assets/css/plugins/swiper-bundle.min.css">
@@ -806,7 +808,8 @@
                 </svg>
             </button>
             <div class="case-viewer__stage" id="case-viewer-stage">
-                <img id="case-viewer-photo" alt="" draggable="false">
+                <img id="case-viewer-photo" alt="" draggable="false" hidden>
+                <span class="case-viewer__loading" id="case-viewer-loading" role="status" hidden></span>
             </div>
             <button type="button" id="case-viewer-previous" aria-label="Previous photo">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

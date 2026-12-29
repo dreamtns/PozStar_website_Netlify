@@ -91,4 +91,5 @@ page = page.slice(0, page.indexOf(start) + start.length) + gallery + '          
 page = page.replace(/(<div[^>]*id="case-filters")\s+data-categories="[^"]*"/, '$1');
 page = page.replace('id="case-filters"', `id="case-filters" data-categories="${escape(categories.join('|'))}"`);
 fs.writeFileSync(pagePath, page);
+require('./build-korean-pages.cjs').buildKoreanCaseStudies();
 console.log(`Built ${cases.length} installation galleries across ${categories.length} categories; ${thumbnailJobs.size} thumbnails created.`);

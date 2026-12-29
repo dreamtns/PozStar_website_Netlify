@@ -1,8 +1,10 @@
 {
   "scripts": {
-    "build:case-studies": "node scripts/build-case-studies.cjs"
+    "build:case-studies": "node scripts/build-case-studies.cjs",
+    "build:korean": "node scripts/build-korean-pages.cjs"
   },
   "devDependencies": {
+    "entities": "^4.5.0",
     "eslint-plugin-html": "^8.1.1"
   }
 }

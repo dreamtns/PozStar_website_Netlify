@@ -106,12 +106,12 @@
                                         <li class="header__sub--menu__items"><a href="Ko/S5.html" class="header__sub--menu__link">PozStar S5</a></li>
                                         <li class="header__sub--menu__items"><a href="Ko/android_software.html" class="header__sub--menu__link">PozPad (Android App)</a></li>
                                         <li class="header__sub--menu__items"><a href="Ko/controller.html" class="header__sub--menu__link">PozStar Controller</a></li>
-                                        <li class="header__sub--menu__items"><a href="/pozstar-pilot.html" class="header__sub--menu__link">Excavator Machine Guidance</a></li>
+                                        <li class="header__sub--menu__items"><a href="Ko/pozstar-pilot.html" class="header__sub--menu__link">3D 레벨기 (머신 가이던스)</a></li>
                                         <li class="header__sub--menu__items"><a href="https://blog.naver.com/pozstargnss" class="header__sub--menu__link">\uB0A9\uD488\uAE30 \uBC14\uB85C\uAC00\uAE30</a></li>
                                     </ul>
                                 </li>
                                 <li class="header__menu--items"><a class="header__menu--link" href="Ko/Partnership.html">\uD30C\uD2B8\uB108\uC2ED</a></li>
-                                <li class="header__menu--items"><a class="header__menu--link" href="case-studies.html">Case Studies</a></li>
+                                <li class="header__menu--items"><a class="header__menu--link" href="Ko/case-studies.html">설치 사례</a></li>
                                 <li class="header__menu--items"><a class="header__menu--link" href="Ko/news.html">\uB274\uC2A4</a></li>
                                 <li class="header__menu--items"><a class="header__menu--link" href="Ko/contact.html">\uC81C\uD488 \uBB38\uC758</a></li>
                                 <li class="header__menu--items"><a class="header__menu--link" href="#">\uC5B8\uC5B4</a>
@@ -141,12 +141,12 @@
                                 <li class="offcanvas__sub_menu_li"><a href="Ko/S5.html" class="offcanvas__sub_menu_item">PozStar S5</a></li>
                                 <li class="offcanvas__sub_menu_li"><a href="Ko/android_software.html" class="offcanvas__sub_menu_item">PozPad (Android App)</a></li>
                                 <li class="offcanvas__sub_menu_li"><a href="Ko/controller.html" class="offcanvas__sub_menu_item">PozStar Controller</a></li>
-                                <li class="offcanvas__sub_menu_li"><a href="/pozstar-pilot.html" class="offcanvas__sub_menu_item">Excavator Machine Guidance</a></li>
+                                <li class="offcanvas__sub_menu_li"><a href="Ko/pozstar-pilot.html" class="offcanvas__sub_menu_item">3D 레벨기 (머신 가이던스)</a></li>
                                 <li class="offcanvas__sub_menu_li"><a href="https://blog.naver.com/pozstargnss" class="offcanvas__sub_menu_item">\uB0A9\uD488\uAE30 \uBC14\uB85C\uAC00\uAE30</a></li>
                             </ul>
                         </li>
                         <li class="offcanvas__menu_li"><a class="offcanvas__menu_item" href="Ko/Partnership.html">\uD30C\uD2B8\uB108\uC2ED</a></li>
-                        <li class="offcanvas__menu_li"><a class="offcanvas__menu_item" href="case-studies.html">Case Studies</a></li>
+                        <li class="offcanvas__menu_li"><a class="offcanvas__menu_item" href="Ko/case-studies.html">설치 사례</a></li>
                         <li class="offcanvas__menu_li"><a class="offcanvas__menu_item" href="Ko/news.html">\uB274\uC2A4</a></li>
                         <li class="offcanvas__menu_li"><a class="offcanvas__menu_item" href="Ko/contact.html">\uC81C\uD488 \uBB38\uC758</a></li>
                         <li class="offcanvas__menu_li"><a class="offcanvas__menu_item" href="#">\uC5B8\uC5B4</a>
@@ -197,6 +197,16 @@
         container.querySelectorAll('[src]').forEach(function (element) {
             element.setAttribute('src', localizeUrl(element.getAttribute('src'), basePath));
         });
+        // Keep visitors on the corresponding page when switching languages.
+        var filename = window.location.pathname.split('/').pop();
+        if (filename === 'pozstar-pilot.html' || filename === 'case-studies.html') {
+            container.querySelectorAll('a[href="/"], a[href="/Ko/"]').forEach(function (link) {
+                if (link.closest('.header__sub--menu, .offcanvas__sub_menu')) {
+                    link.setAttribute('href', link.getAttribute('href') + filename);
+                    link.setAttribute('hreflang', link.getAttribute('href').indexOf('/Ko/') === 0 ? 'ko' : 'en');
+                }
+            });
+        }
     }
 
     document.addEventListener('DOMContentLoaded', function () {

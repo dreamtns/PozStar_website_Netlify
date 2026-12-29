@@ -1,6 +1,21 @@
 (function () {
     'use strict';
 
+    var korean = document.documentElement.lang === 'ko';
+    var categoryLabels = {
+        '3.5 Ton Class': '3.5톤급', '6 Ton Class': '6톤급',
+        '16 Ton Class': '16톤급', '20 Ton Class': '20톤급',
+        'Swing Boom': '스윙 붐', 'Swing Arm': '스윙 암',
+        'Rotate Link': '회전링크', 'Tilt Rotator': '틸트로테이터',
+        'Bucket Replacement': '버킷 교체',
+        'Two Machines': '굴착기 2대 설치', 'Three Machines': '굴착기 3대 설치'
+    };
+    function categoryLabel(category) { return korean ? categoryLabels[category] || category : category; }
+    function installationStatus(count, category) {
+        if (korean) return '설치 사례 ' + count + '건 · ' + (category ? categoryLabel(category) : '전체 유형');
+        return count + (count === 1 ? ' installation' : ' installations') + ' · ' + (category || 'All categories');
+    }
+
     var filters = document.getElementById('case-filters');
     var cases = Array.from(document.querySelectorAll('[data-case-study]'));
     var status = document.getElementById('case-status');
@@ -21,7 +36,7 @@
     ['All Installations'].concat(categories).forEach(function (category, index) {
         var button = document.createElement('button');
         button.type = 'button';
-        button.textContent = category;
+        button.textContent = index === 0 && korean ? '전체 설치 사례' : categoryLabel(category);
         button.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
         button.setAttribute('aria-controls', 'case-gallery');
         button.addEventListener('click', function () {
@@ -34,14 +49,13 @@
             filters.querySelectorAll('button').forEach(function (filter) {
                 filter.setAttribute('aria-pressed', filter === button ? 'true' : 'false');
             });
-            status.textContent = count + (count === 1 ? ' installation' : ' installations') +
-                (index === 0 ? ' · All categories' : ' · ' + category);
+            status.textContent = installationStatus(count, index === 0 ? null : category);
             empty.hidden = count > 0;
         });
         filters.appendChild(button);
     });
     filters.hidden = false;
-    status.textContent = cases.length + ' installations · All categories';
+    status.textContent = installationStatus(cases.length);
 
     var viewer = document.getElementById('case-viewer');
     var photo = document.getElementById('case-viewer-photo');
@@ -53,6 +67,8 @@
     var previous = document.getElementById('case-viewer-previous');
     var next = document.getElementById('case-viewer-next');
     var stage = document.getElementById('case-viewer-stage');
+    var loading = document.getElementById('case-viewer-loading');
+    var photoRequest = 0;
     var zoom = 1;
 
     function setZoom(value) {
@@ -63,11 +79,28 @@
     function showPhoto(index) {
         currentIndex = (index + currentLinks.length) % currentLinks.length;
         var link = currentLinks[currentIndex];
+        var request = ++photoRequest;
         setZoom(1);
+        photo.hidden = true;
+        // Clear the previous bitmap before fetching/decoding the selection.
+        photo.removeAttribute('src');
+        stage.setAttribute('aria-busy', 'true');
+        loading.textContent = korean ? '사진을 불러오는 중…' : 'Loading photo…';
+        loading.hidden = false;
         photo.src = link.href;
         photo.alt = link.dataset.caption;
         caption.textContent = link.dataset.caption;
         previous.hidden = next.hidden = currentLinks.length < 2;
+        photo.decode().then(function () {
+            if (request !== photoRequest || !viewer.open) return;
+            photo.hidden = false;
+            loading.hidden = true;
+            stage.setAttribute('aria-busy', 'false');
+        }).catch(function () {
+            if (request !== photoRequest || !viewer.open) return;
+            loading.textContent = korean ? '사진을 불러올 수 없습니다. 다른 사진을 선택하거나 다시 열어 주세요.' : 'Unable to load this photo. Try another photo or reopen it.';
+            stage.setAttribute('aria-busy', 'false');
+        });
     }
 
     document.querySelectorAll('.case-study__photos a').forEach(function (link) {
@@ -87,7 +120,14 @@
         event.preventDefault();
         setZoom(zoom + (event.deltaY < 0 ? 0.025 : -0.025));
     }, { passive: false });
-    viewer.addEventListener('close', function () { setZoom(1); });
+    viewer.addEventListener('close', function () {
+        photoRequest += 1;
+        photo.hidden = true;
+        photo.removeAttribute('src');
+        loading.hidden = true;
+        stage.setAttribute('aria-busy', 'false');
+        setZoom(1);
+    });
     viewer.addEventListener('keydown', function (event) {
         if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
             event.preventDefault();
