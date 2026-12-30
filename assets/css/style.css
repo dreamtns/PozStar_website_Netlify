@@ -16397,10 +16397,10 @@ input.quickview__value--number {
 }
 
 .pilot-app-card {
-  background: #fff;
-  border: 1px solid var(--pilot-line);
+  background: #ffffff00;
+  border: 1px solid #dce4ec00;
   border-radius: 6px;
-  box-shadow: 0 14px 36px rgba(23, 40, 59, .08);
+  /* box-shadow: 0 14px 36px rgba(23, 40, 59, .08); */
   overflow: hidden;
 }
 
