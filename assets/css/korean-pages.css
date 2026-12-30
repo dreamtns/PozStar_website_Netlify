@@ -1,4 +1,4 @@
-/* Korean typography for the Pilot and installation pages. */
+/* Korean typography for the home, Pilot, and installation pages. */
 html[lang="ko"] {
   --site-font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 }
@@ -30,4 +30,17 @@ html[lang="ko"] .footer__widget--desc {
 
 html[lang="ko"] .pilot-application-bridge li {
   white-space: normal;
+}
+
+html[lang="ko"] .pz-video-content__title {
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* html[lang="ko"] .pz-video-overlay {
+  background: linear-gradient(180deg, transparent, rgb(0 0 0 / 75%) 55%, rgb(0 0 0 / 85%));
+} */
+
+html[lang="ko"] .pz-video-content__eyebrow {
+  color: #fff;
 }

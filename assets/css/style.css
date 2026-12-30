@@ -16105,6 +16105,39 @@ input.quickview__value--number {
   min-height: 50px;
 }
 
+.pilot-case-studies__button {
+  margin-top: 24px;
+}
+
+.pilot-case-studies__photos {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pilot-case-studies__photos a {
+  border-radius: 6px;
+  display: block;
+  overflow: hidden;
+}
+
+.pilot-case-studies__photos img {
+  aspect-ratio: 4 / 3;
+  display: block;
+  height: auto;
+  object-fit: cover;
+  width: 100%;
+}
+
+.pilot-case-studies a:focus-visible {
+  outline: 3px solid var(--pilot-blue);
+  outline-offset: 4px;
+}
+
+.pilot-case-studies__photos a:hover {
+  box-shadow: 0 0 0 3px var(--pilot-red);
+}
+
 .pilot-hero__button--primary {
   background: var(--pilot-red);
   border-color: var(--pilot-red);

@@ -1,4 +1,4 @@
-// Korean copy supplied in the two PozStar Pilot webpage decks dated 261211.
+// Korean copy supplied in the PozStar Pilot webpage decks dated 261211 and 261230.
 // Keep the current English markup, assets, and installation data in sync.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -9,6 +9,15 @@ const copy = {
     'Precision Machine Guidance. Simplified.': '정밀 3D 레벨기 | 머신 가이던스, 더 쉽고 간편하게.',
     'PozStar Pilot combines centimeter-level RTK GNSS positioning, intuitive guidance software, and wireless installation into one efficient workflow for construction and surveying professionals.': 'PozStar Pilot은 센티미터급 RTK GNSS 위치 측정 기술과 직관적인 소프트웨어, 무선 설치 시스템을 하나로 통합한 솔루션입니다. 건설 및 측량 현장에서 더욱 정밀하고 효율적인 작업을 경험할 수 있습니다.',
     'Watch Pilot Videos': '제품 영상 보기',
+    'Watch Pilot Video': '제품 영상 보기',
+    'View Case Studies': '설치 사례 보기',
+    'View All Case Studies': '전체 설치 사례 보기',
+    'See PozStar Pilot in action.': '현장에서 만나는 PozStar Pilot',
+    'Explore real-world installations of PozStar Pilot across various excavator brands, models, and jobsite environments.': '다양한 굴착기 브랜드와 모델, 작업 환경에 적용된 PozStar Pilot의 실제 설치 사례를 확인해 보세요.',
+    'View the PozStar Pilot installation on a DEVELON DX65MT-7K': '디벨론 DX65MT-7K의 PozStar Pilot 설치 사례 보기',
+    'View the PozStar Pilot installation on a YANMAR VIO35': '얀마 VIO35의 PozStar Pilot 설치 사례 보기',
+    'View the PozStar Pilot installation on a HYUNDAI HW155A': '현대 HW155A의 PozStar Pilot 설치 사례 보기',
+    'View the PozStar Pilot installation on a VOLVO EW140E': '볼보 EW140E의 PozStar Pilot 설치 사례 보기',
     'Contact Sales': '제품 문의',
     'RTK Accuracy': 'RTK 정밀도',
     'Reliable centimeter-level positioning': '신뢰할 수 있는 센티미터급 위치 정확도',
@@ -51,7 +60,7 @@ const copy = {
     'Increase equipment use and return on investment': '장비 가동률 및 투자수익률 향상',
     'Easy Installation': '간편한 설치',
     'No drilling or cables': '타공 및 케이블 연결 불필요',
-    'Reliable and cable-free': '케이블 없는 안정적인 시스템',
+    'Reliable and cable-free': '케이블이 없이 간편하게 설치',
     'From installation to work': '설치부터 작업까지',
     'Move in Minutes': '몇 분 내 장비 이동',
     'Fast machine transfer': '신속한 장비 간 이동',
@@ -219,6 +228,12 @@ function buildPage(filename) {
     if (filename === 'pozstar-pilot.html') {
         // The differentiator uses a different Korean label from the hero in the deck.
         html = html.replace(/(<h3>)실시간 굴착 작업(<\/h3>)/, '$1실시간 3D 레벨링$2');
+        // Preserve the reviewed Korean-only wording, layout, and localized artwork.
+        html = html.replace('간편한 시연, 손쉬운 장비 이동, 신속한 작업 시작</h2>', '간편한 시연, 손쉬운 장비 이동, <br> 신속한 작업 시작</h2>');
+        html = html.replace('<h3>30분 설치</h3>', '<h3>약 30분 설치</h3>');
+        html = html.replace('<h3 style="font-size: 25px;"><span class="pilot-center-demo__eyebrow"', '<h3 style="font-size: 22px;"><span class="pilot-center-demo__eyebrow"');
+        html = html.replace('assets/img/Pilot/p5_on_declon.png', 'assets/img/Pilot/p5_on_declon_kr.png');
+        html = html.replace('assets/img/Pilot/Survey_rover.png', 'assets/img/Pilot/Survey_rover_kr.png');
     }
     fs.writeFileSync(path.join(root, 'Ko', filename), html);
 }

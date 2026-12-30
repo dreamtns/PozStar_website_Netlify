@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 
 <head>
     <script>(function (w, d, s, l, i) {
@@ -43,6 +43,7 @@
           rel="stylesheet">
     <link rel="stylesheet" href="../assets/css/vendor/bootstrap.min.css">
     <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/korean-pages.css">
     <script src="../assets/js/header.js"></script>
 </head>
 
@@ -51,66 +52,16 @@
     <div id="header-container"></div>
     <main class="main__content_wrapper">
         <section class="hero__slider--section slider__section--bg">
-            <div class="hero__slider--inner position__relative">
-                <div class="container">
-                    <div class="row">
-                        <div class="col-12">
-                            <div class="hero__slider--activation swiper">
-                                <div class="hero__slider--wrapper swiper-wrapper">
-                                    <div class="swiper-slide ">
-                                        <div class="hero__slider--items">
-                                            <div class="hero__slider--thumbnail">
-                                                <img class="hero__slider--thumbnail__img display-block" src="../assets/img/slider/main_1-1.png" alt="slider img">
-                                            </div>
-                                            <div class="slider__content text-center">
-                                                <h2 class="slider__content--maintitle h1">PozStar P5
-                                                </h2>
-                                                <p class="slider__content--desc d-sm-2-none">1400개 이상의 채널<br>
-                                                    실시간 측량사를 위한 경량 및 소형 설계
-                                                    산림 및 산지에서 <br>우수한 성능.</p>
-                                                <div class="slider__content--footer d-flex align-items-center justify-content-center">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide ">
-                                        <div class="hero__slider--items">
-                                            <div class="hero__slider--thumbnail">
-                                                <img class="hero__slider--thumbnail__img display-block" src="../assets/img/slider/s5.png" alt="slider img">
-                                            </div>
-                                            <div class="slider__content text-center">
-                                                <h2 class="slider__content--maintitle h1">PozStar S5
-                                                </h2>
-                                                <p class="slider__content--desc d-sm-2-none">PozStar의 비용 효율 모델, PozStar S5
-                                                    <br>
-                                                </p>
-                                                <div class="slider__content--footer d-flex align-items-center justify-content-center">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="swiper-slide ">
-                                        <div class="hero__slider--items">
-                                            <div class="hero__slider--thumbnail">
-                                                <img class="hero__slider--thumbnail__img display-block" src="../assets/img/slider/soft.png" alt="slider img">
-                                            </div>
-                                            <div class="slider__content text-center">
-                                                <h2 class="slider__content--maintitle h1">PozPad (Android App)
-                                                </h2>
-                                                <p class="slider__content--desc d-sm-2-none">측량 및 엔지니어링을 위한 포괄적이고 직관적인
-                                                    기능.<br>
-                                                </p>
-                                                <div class="slider__content--footer d-flex align-items-center justify-content-center">
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+            <div class="pz-video-section pz-video-section--hero">
+                <div class="pz-video-shell">
+                    <video class="pz-hls-video" muted autoplay playsinline preload="metadata" data-loop-playlist="true"
+                        data-hls-playlist="../assets/videos/hls/pilot/playlist.m3u8, ../assets/videos/hls/dream-tns-15s/playlist.m3u8, ../assets/videos/hls/q-series/playlist.m3u8" aria-label="PozStar 제품 소개 영상"></video>
+                    <div class="pz-video-overlay"></div>
+                    <div class="pz-video-content">
+                        <span class="pz-video-content__eyebrow">PozStar 제품 영상</span>
+                        <h1 class="pz-video-content__title">현장을 혁신하는 정밀 측량 솔루션</h1>
                     </div>
                 </div>
-                <div class="slider__pagination swiper-pagination"></div>
             </div>
         </section>
         <section class="image__with--text__section section--padding">
@@ -249,6 +200,7 @@
         <div id="footer-container"></div>
     </main>
 
+    <script src="../assets/js/pz-hls-video.js"></script>
     <script src="../assets/js/footer.js"></script>
 </body>
 
